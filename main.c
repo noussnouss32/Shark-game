@@ -42,14 +42,10 @@ int main(void)
         {
             temps_precedent = temps_actuel;
 
-// ==========================================================================================
-// >>> MODIF : fin de partie quand les 3 minutes sont écoulées
-// ==========================================================================================
+// fin de partie quand les 90 secondes sont écoulées
             if (jeu_actif && temps_actuel >= temps_fin)
                 jeu_actif = 0;
-// ==========================================================================================
-// <<< FIN MODIF
-// ==========================================================================================
+
 
 
             // On vérifie une seule fois par seconde s'il faut changer la direction aléatoire des bots calmes
@@ -60,14 +56,10 @@ int main(void)
                 changer_direction_bots = 1;
             }
 
-// ==========================================================================================
-// >>> MODIF : tout le gameplay (bots + joueur) ne tourne que si la partie est active (accolade fermée plus bas)
-// ==========================================================================================
+// tout le gameplay (bots + joueur) ne tourne que si la partie est active (accolade fermée plus bas)
             if (jeu_actif)
             {
-// ==========================================================================================
-// <<< FIN MODIF
-// ==========================================================================================
+
             // --- GESTION DES 3 POISSONS ---
             for (int i = 0; i < NB_BOTS; i++)
             {
@@ -175,13 +167,8 @@ int main(void)
                 joueur_y = futur_y;
             }
 
-// ==========================================================================================
-// >>> MODIF : fermeture du if (jeu_actif)
-// ==========================================================================================
             } // fin du if (jeu_actif)
-// ==========================================================================================
-// <<< FIN MODIF
-// ==========================================================================================
+
 
             // --- E. DIFFUSION CONTINUE ---
             for (struct mg_connection *c = gestionnaire.conns; c != NULL; c = c->next)
