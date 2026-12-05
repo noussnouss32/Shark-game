@@ -5,32 +5,31 @@
 https://github.com/user-attachments/assets/17cb0d79-303e-4550-9923-d308c1fad022
 
 ## How to run the game
-#### You will need a Linux terminal (or WSL on Windows) with gcc and make installed.
-#### 1. Build the server (first time only)
+#### ⚠️ You will need a Linux terminal (or WSL on Windows) with gcc and make installed.
 
+1. Build the server (first time only)
 Open a terminal in the game folder and type:
-
-make clean
-make
-2. Start the server
-./serveur
-
-Leave this terminal open. You should see: Serveur demarre sur ws://localhost:8000
+```
+    make clean
+    make
+```
+2. start the server
+```
+  ./serveur
+```
+Leave this terminal open. You should see: Your application running on port 8000 is available
 
 3. Play
-
-Double-click index.html to open it in your browser, then click Start.
+Move to your file and double-click on "index.html" to open it in your browser, then click Start.
 
 Controls: arrow keys or Z / Q / S / D to move.
 
-4. Stop
+4. End game
+When you are done playing, go back to your terminal and press Ctrl + C to end the program.
 
-Press Ctrl + C in the terminal.
-
-Notes
-Always start the server (step 2) before opening index.html. If the page was opened first, start the server and refresh the page.
-The image/ folder must stay next to index.html.
-If you change a .h file, run make clean then make again.
+#### Notes
+Always start the server before opening "index.html". If the page was opened first, start the server and refresh the page.
+The image/ folder must stay next to index.html. If you change a .h file, run make clean then make again.
 
 ## Algorithmes used
 #### For this game, 
