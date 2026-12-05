@@ -14,23 +14,17 @@ body {
 /* Le style de notre zone de jeu */
 canvas {
     background-color: #006994; /* Bleu océan */
-    /* ========================================================================================== */
-    /* >>> MODIF : le fond est maintenant dessine dans le canvas (script.js), on desactive celui du CSS */
-    /* ========================================================================================== */
+    /* le fond est maintenant dessine dans le canvas (script.js), on desactive celui du CSS */
     /* background-image: url(image/mer2.jpg); */
     /* background-size: 170%; */
     display: block;
-    /* ========================================================================================== */
-    /* <<< FIN MODIF */
-    /* ========================================================================================== */
+
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); /* Petite ombre sympa */
     border: 4px solid #fff;
     border-radius: 8px; /* Coins légèrement arrondis */
 }
 
-/* ========================================================================================== */
-/* >>> MODIF : conteneur du jeu + bouton Start centre sur le canvas */
-/* ========================================================================================== */
+/* conteneur du jeu + bouton Start centre sur le canvas */
 #zoneJeu {
     position: relative;
     display: inline-block;
@@ -55,6 +49,4 @@ canvas {
 #btnStart:hover {
     background-color: #ff9a33;
 }
-/* ========================================================================================== */
-/* <<< FIN MODIF */
-/* ========================================================================================== */
+
