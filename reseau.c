@@ -34,15 +34,10 @@ void envoyer_etat_jeu(struct mg_connection *c)
 {
     char reponse[640]; // Augmenté pour accueillir plus de données (MODIF : 512 -> 640)
 
-// ==========================================================================================
-// >>> MODIF : temps restant envoyé au client
-// ==========================================================================================
+//temps restant envoyé au client
     int64_t restant = jeu_actif ? (int64_t)(temps_fin - mg_millis()) : 0;
     if (restant < 0)
         restant = 0;
-// ==========================================================================================
-// <<< FIN MODIF
-// ==========================================================================================
 
 
     // NOUVEAU : On formate les positions, paniques et visibilités sous forme de tableaux JSON
@@ -104,9 +99,7 @@ void fonction_evenement(struct mg_connection *c, int ev, void *ev_data)
             envoyer_etat_jeu(c);
         }
 
-// ==========================================================================================
-// >>> MODIF : commande START envoyée par le bouton (ignorée si une partie est déjà en cours)
-// ==========================================================================================
+// commande START envoyée par le bouton (ignorée si une partie est déjà en cours)
         else if (strcmp(commande, "START") == 0)
         {
             if (!jeu_actif)
@@ -118,9 +111,7 @@ void fonction_evenement(struct mg_connection *c, int ev, void *ev_data)
             }
         }
 
-// ==========================================================================================
-// <<< FIN MODIF
-// ==========================================================================================
+
 
         else if (strcmp(commande, "INIT") == 0)
         {
