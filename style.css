@@ -1,0 +1,60 @@
+/* Retire les marges par défaut du navigateur */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #1a1a2e; /* Une couleur de fond sombre */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Prend toute la hauteur de l'écran */
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* Le style de notre zone de jeu */
+canvas {
+    background-color: #006994; /* Bleu océan */
+    /* ========================================================================================== */
+    /* >>> MODIF : le fond est maintenant dessine dans le canvas (script.js), on desactive celui du CSS */
+    /* ========================================================================================== */
+    /* background-image: url(image/mer2.jpg); */
+    /* background-size: 170%; */
+    display: block;
+    /* ========================================================================================== */
+    /* <<< FIN MODIF */
+    /* ========================================================================================== */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); /* Petite ombre sympa */
+    border: 4px solid #fff;
+    border-radius: 8px; /* Coins légèrement arrondis */
+}
+
+/* ========================================================================================== */
+/* >>> MODIF : conteneur du jeu + bouton Start centre sur le canvas */
+/* ========================================================================================== */
+#zoneJeu {
+    position: relative;
+    display: inline-block;
+}
+
+#btnStart {
+    position: absolute;
+    left: 50%;
+    top: 58%;
+    transform: translate(-50%, -50%);
+    padding: 14px 44px;
+    font-size: 26px;
+    font-weight: bold;
+    color: white;
+    background-color: #ff7a00;
+    border: 3px solid #fff;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+#btnStart:hover {
+    background-color: #ff9a33;
+}
+/* ========================================================================================== */
+/* <<< FIN MODIF */
+/* ========================================================================================== */
