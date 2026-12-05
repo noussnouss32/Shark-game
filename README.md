@@ -6,19 +6,18 @@ https://github.com/user-attachments/assets/17cb0d79-303e-4550-9923-d308c1fad022
 
 ## Tech stack
 #### Server (game logic)
-C: the whole game runs on the server (movement, collisions, map generation, timer, score).
-Mongoose: a small C networking library (mongoose.c / mongoose.h) that provides the WebSocket server on port 8000.
+C: the whole game runs on the server (movement, collisions, map generation, timer, score). <br>
+Mongoose: a small C networking library (mongoose.c / mongoose.h) that provides the WebSocket server on port 8000. <br>
 GCC and Make: compile the server, as defined in your Makefile.
-Math library (-lm): used for distance calculations.
 
 #### Client (display)
-HTML5: the page, with a <canvas> for the game and the Start button.
-CSS: page layout and button style.
-JavaScript (vanilla): no framework. It handles drawing, sprite animation, keyboard input and the timer display.
+HTML5: the page, with a <canvas> for the game and the Start button.<br>
+CSS: page layout and button style.<br>
+JavaScript (vanilla): no framework. It handles drawing, sprite animation, keyboard input and the timer display.<br>
 Canvas 2D API: draws the background layers, sprites and text.
 
 #### Communication
-WebSocket: the browser and server talk in real time. The browser sends key presses and the Start command, and the server sends the game state about 60 times per second.
+WebSocket: the browser and server talk in real time. The browser sends key presses and the Start command, and the server sends the game state about 60 times per second.<br>
 JSON: the format of the messages the server sends (map and game state).
 
 
