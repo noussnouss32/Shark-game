@@ -36,14 +36,10 @@ float bot_visibilite[NB_BOTS] = {1.0f, 1.0f, 1.0f};
 
 int score = 0; // NOUVEAU : Initialisation du score du joueur à 0
 
-// ==========================================================================================
-// >>> MODIF : état de la partie (démarre à 0 : on attend le bouton Start)
-// ==========================================================================================
+//état de la partie (démarre à 0 : on attend le bouton Start)
 int jeu_actif = 0;
 uint64_t temps_fin = 0;
-// ==========================================================================================
-// <<< FIN MODIF
-// ==========================================================================================
+
 
 // --- Logique du jeu ---
 
@@ -254,9 +250,9 @@ void reapparaitre_bot(int i)
         }
     }
 }
-// ==========================================================================================
-// >>> MODIF : démarrage d'une nouvelle partie (appelée quand on clique sur Start)
-// ==========================================================================================
+
+
+// démarrage d'une nouvelle partie (appelée quand on clique sur Start)
 void demarrer_partie(void)
 {
     // Score et position du joueur remis à zéro
@@ -284,6 +280,3 @@ void demarrer_partie(void)
     jeu_actif = 1;
     // temps_fin est réglé dans reseau.c (là où mg_millis() est disponible)
 }
-// ==========================================================================================
-// <<< FIN MODIF
-// ==========================================================================================
