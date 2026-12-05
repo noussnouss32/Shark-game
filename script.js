@@ -15,9 +15,7 @@ imgproie.src = 'image/fish.png'
 const imgjoueur = new Image();
 imgjoueur.src = 'image/shark2.png'
 
-// ==========================================================================================
-// >>> MODIF : image de fond + spritesheet du poisson (2x2 frames de 64x64)
-// ==========================================================================================
+// image de fond + spritesheet du poisson (2x2 frames de 64x64)
 // Fond en 3 couches (Ocean0 = tout au fond, Ocean1 = milieu, Ocean2 = premier plan)
 function chargerCouche(nom) {
     const img = new Image();
@@ -93,10 +91,6 @@ function dessinerAnim(anim, dx, dy, dw, dh, decalage = 0) {
         : 0;
     ctx.drawImage(anim.img, (frame % anim.cols) * fw, Math.floor(frame / anim.cols) * fh, fw, fh, dx, dy, dw, dh);
 }
-// ==========================================================================================
-// <<< FIN MODIF
-// ==========================================================================================
-
 
 
 // On utilise un Set pour mémoriser les cases déjà dessinées dans un bloc 2x2
@@ -115,9 +109,7 @@ let bots_y = [0, 0, 0];
 let bots_vis = [1.0, 1.0, 1.0];
 let bots_panique = [0, 0, 0];
 
-// ==========================================================================================
-// >>> MODIF : angle des poissons (calcule a partir de leur deplacement) + etat de la partie
-// ==========================================================================================
+// angle des poissons (calcule a partir de leur deplacement) + etat de la partie
 let bots_angle = [Math.PI, Math.PI, Math.PI]; // le sprite regarde vers la gauche par defaut
 
 let jeuActif = false;        // la partie est-elle en cours ?
@@ -128,9 +120,7 @@ btnStart.addEventListener('click', () => {
     ws.send("START");
     btnStart.blur(); // evite que Espace/Entree relance le bouton
 });
-// ==========================================================================================
-// <<< FIN MODIF
-// ==========================================================================================
+
 
 
 // Variable globale 
@@ -162,9 +152,8 @@ ws.onmessage = (event) => {
         joueur.x = data.x;
         joueur.y = data.y;
 
-// ==========================================================================================
-// >>> MODIF : calcul de l'angle de chaque poisson avant de remplacer les anciennes positions
-// ==========================================================================================
+// MODIF : calcul de l'angle de chaque poisson avant de remplacer les anciennes positions
+
         for (let i = 0; i < 3; i++) {
             const ddx = data.bx[i] - bots_x[i];
             const ddy = data.by[i] - bots_y[i];
@@ -173,12 +162,8 @@ ws.onmessage = (event) => {
                 bots_angle[i] = Math.atan2(ddy, ddx);
             }
         }
-// ==========================================================================================
-// <<< FIN MODIF
-// ==========================================================================================
-// ==========================================================================================
-// >>> MODIF : detection d'un poisson mange : le score a augmente et le poisson a 'saute' (reapparition)
-// ==========================================================================================
+
+// MODIF : detection d'un poisson mange : le score a augmente et le poisson a 'saute' (reapparition)
         if (data.score > score) {
             attaqueDebut = performance.now(); // lance l'animation d'attaque du requin
             for (let i = 0; i < 3; i++) {
@@ -188,9 +173,7 @@ ws.onmessage = (event) => {
                 }
             }
         }
-// ==========================================================================================
-// <<< FIN MODIF
-// ==========================================================================================
+
         // NOUVEAU : Récupération des tableaux pour les 3 poissons
         bots_x = data.bx;
         bots_y = data.by;
@@ -199,9 +182,7 @@ ws.onmessage = (event) => {
 
         score = data.score;
 
-// ==========================================================================================
-// >>> MODIF : timer + etat de la partie + affichage du bouton Start
-// ==========================================================================================
+// timer + etat de la partie + affichage du bouton Start
         tempsRestant = data.t;
         const etaitActif = jeuActif;
         jeuActif = (data.actif === 1);
@@ -209,9 +190,7 @@ ws.onmessage = (event) => {
         if (jeuActif && !etaitActif) poissonsMorts = []; // nouvelle partie : on efface les poissons morts
         if (etaitActif && !jeuActif) partieTerminee = true; // le timer vient de finir
         btnStart.style.display = jeuActif ? 'none' : 'block';
-// ==========================================================================================
-// <<< FIN MODIF
-// ==========================================================================================
+
 
         // On redessine tout
         dessinerJeu();
@@ -222,17 +201,14 @@ ws.onmessage = (event) => {
 function dessinerJeu() {
     // 1. On efface tout le canvas
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-// ==========================================================================================
-// >>> MODIF : dessin du fond en 3 couches (directement dans le canvas)
-// ==========================================================================================
+
+    // dessin du fond en 3 couches (directement dans le canvas)
     ctx.fillStyle = "#006994"; // couleur de secours si les images ne sont pas chargees
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     dessinerOcean0();
     dessinerOcean1();
     if (!OCEAN2_DEVANT_JEU) dessinerOcean2();
-// ==========================================================================================
-// <<< FIN MODIF
-// ==========================================================================================
+
     // --- POUR LA NETTETÉ DES IMAGES ---
     ctx.imageSmoothingEnabled = false;
 
@@ -285,9 +261,7 @@ function dessinerJeu() {
         }
     }
 
-// ==========================================================================================
-// >>> MODIF : dessin des poissons morts (3 s, avec fondu sur la derniere demi-seconde)
-// ==========================================================================================
+// dessin des poissons morts (3 s, avec fondu sur la derniere demi-seconde)
     poissonsMorts = poissonsMorts.filter(m => performance.now() - m.t0 < DUREE_POISSON_MORT);
     if (imgPoissonMort.complete && imgPoissonMort.naturalWidth > 0) {
         for (const m of poissonsMorts) {
@@ -298,18 +272,14 @@ function dessinerJeu() {
             ctx.restore();
         }
     }
-// ==========================================================================================
-// <<< FIN MODIF
-// ==========================================================================================
+
 
     // 3. NOUVEAU : On dessine les 3 Bots (les proies) avec une boucle
     for (let i = 0; i < 3; i++) {
         ctx.save(); // On sauvegarde l'état pour la transparence de CE poisson
         ctx.globalAlpha = bots_vis[i]; // On applique la transparence reçue du serveur pour ce poisson spécifique
 
-// ==========================================================================================
-// >>> MODIF : poisson anime + tourne vers sa direction (remplace l'ancien drawImage(imgproie, ...))
-// ==========================================================================================
+// poisson anime + tourne vers sa direction (remplace l'ancien drawImage(imgproie, ...))
         ctx.translate(bots_x[i], bots_y[i]); // on se place au centre du poisson
         const a = bots_angle[i];
         if (Math.cos(a) > 0) {
@@ -320,9 +290,7 @@ function dessinerJeu() {
             ctx.rotate(a + Math.PI);
         }
         dessinerAnim(animPoisson, -30, -30, 60, 60, i * 120);
-// ==========================================================================================
-// <<< FIN MODIF
-// ==========================================================================================
+
 
         ctx.restore(); // On remet l'opacité à 1.0 pour la suite
     }
@@ -352,10 +320,7 @@ function dessinerJeu() {
     // On fait pivoter le canvas
     ctx.rotate(joueurAngle);
 
-    // On dessine l'image centrée. 
-// ==========================================================================================
-// >>> MODIF : requin anime nage / attaque (remplace l'ancien drawImage(imgjoueur, ...), memes position et taille)
-// ==========================================================================================
+    //requin anime nage / attaque 
     const enAttaque = (performance.now() - attaqueDebut) < 1000 * animRequinAttaque.frames / animRequinAttaque.fps;
     if (FLIP_REQUIN && Math.cos(joueurAngle) < 0) ctx.scale(1, -1); // miroir vertical : pas a l'envers vers la gauche
     if (enAttaque) {
@@ -364,19 +329,13 @@ function dessinerJeu() {
     } else {
         dessinerAnim(animRequinNage, -90, -50, 100, 100);
     }
-// ==========================================================================================
-// <<< FIN MODIF
-// ==========================================================================================
+
 
     ctx.restore(); // On remet le canvas droit pour la suite
 
-// ==========================================================================================
-// >>> MODIF : rochers au premier plan, par-dessus le jeu (seulement si OCEAN2_DEVANT_JEU = true)
-// ==========================================================================================
+//rochers au premier plan, par-dessus le jeu (seulement si OCEAN2_DEVANT_JEU = true)
     if (OCEAN2_DEVANT_JEU) dessinerOcean2();
-// ==========================================================================================
-// <<< FIN MODIF
-// ==========================================================================================
+
     // 5. On dessine le Score au-dessus de la map
     ctx.fillStyle = "white";
     ctx.font = "bold 24px Arial";
@@ -385,9 +344,7 @@ function dessinerJeu() {
     ctx.fillText("Score : " + score, 20, 40);
     ctx.shadowBlur = 0; // On réinitialise l'ombre
 
-// ==========================================================================================
-// >>> MODIF : timer en haut a droite + message de fin de partie
-// ==========================================================================================
+// timer en haut a droite + message de fin de partie
     const sec = Math.ceil(tempsRestant / 1000);
     const txtTimer = Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
     ctx.textAlign = "right";
@@ -407,9 +364,7 @@ function dessinerJeu() {
     }
     ctx.shadowBlur = 0;
     ctx.textAlign = "left"; // on remet l'alignement par defaut
-// ==========================================================================================
-// <<< FIN MODIF
-// ==========================================================================================
+
 }
 
 // --- Gestion des touches du clavier ---
